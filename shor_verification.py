@@ -186,6 +186,11 @@ def main():
         exact_phase = phase_adjusted(n)
         finite = [phase_adjusted(n, t) for t in (6, 8, 10, 12)]
         print(n, ideal, exact_phase, *[f"{v:.6f}" for v in finite], sep=" | ")
+    # Standard register size: smallest t with N^2 <= 2^t.
+    print("N | t* | full-trial probability at t*")
+    for n in (15, 21, 35, 65):
+        ts = (n * n - 1).bit_length()
+        print(n, ts, f"{phase_adjusted(n, ts):.6f}", sep=" | ")
     # For r a power of two and enough bits, phase outcomes are exact.
     assert abs(finite_recovery(4, 15, 8) - 0.5) < 1e-12
     assert abs(finite_recovery(2, 15, 8) - 0.5) < 1e-12
